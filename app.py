@@ -1,6 +1,7 @@
 import streamlit as st
 from streamlit_option_menu import option_menu
 import plotly.graph_objects as go
+import urllib.parse
 
 # --- CONFIGURACIÓN DE PÁGINA ---
 st.set_page_config(
@@ -294,7 +295,7 @@ if selected == "Paquetes":
     
     with col1:
         st.markdown("### 🎓 TFG")
-        st.info("**Básico & Claro**")
+        st.info("**Desde 200 €**")
         st.write("- Limpieza básica")
         st.write("- Descriptiva")
         st.write("- Contrastes básicos")
@@ -302,7 +303,7 @@ if selected == "Paquetes":
         
     with col2:
         st.markdown("### 🎓 TFM")
-        st.success("**Rigor Máster**")
+        st.success("**Desde 400 €**")
         st.write("- Todo lo del TFG")
         st.write("- Modelos multivariantes")
         st.write("- Gráficos avanzados")
@@ -310,7 +311,7 @@ if selected == "Paquetes":
         
     with col3:
         st.markdown("### 🔬 Artículo")
-        st.warning("**Publicación**")
+        st.warning("**Desde 750 €**")
         st.write("- Enfoque 'Paper'")
         st.write("- Normas de revista")
         st.write("- Revisión por pares")
@@ -318,11 +319,14 @@ if selected == "Paquetes":
         
     with col4:
         st.markdown("### 🚀 Avanzado")
-        st.error("**Tesis / Complex**")
+        st.error("**Desde 1500 €** o **250 €/mes**")
         st.write("- Análisis de supervivencia")
         st.write("- Datos longitudinales")
         st.write("- Modelos mixtos")
         st.write("- Consultoría continua")
+
+    st.markdown("---")
+    st.info("ℹ️ **Nota:** Si solo se solicitan servicios sueltos de cada paquete y no el paquete entero, se aplicará el precio correspondiente a cada servicio solicitado.")
 
 # 4. METODOLOGÍA
 if selected == "Metodología":
@@ -397,7 +401,8 @@ if selected == "Contacto":
         if submit:
             # Generar link de WhatsApp con los datos
             whatsapp_msg = f"Hola Sergio, soy {name}. Necesito ayuda con un {work_type} en el área de {health_area}. {message}"
-            whatsapp_url = f"https://wa.me/34665335104?text={whatsapp_msg.replace(' ', '%20')}"
+            encoded_msg = urllib.parse.quote(whatsapp_msg)
+            whatsapp_url = f"https://wa.me/34665335104?text={encoded_msg}"
             
             st.success("¡Formulario procesado! Pulsa el botón de abajo para enviármelo por WhatsApp.")
             st.markdown(f"""
