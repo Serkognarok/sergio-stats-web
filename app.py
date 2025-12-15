@@ -414,7 +414,7 @@ if selected == "Contacto":
             st.markdown(f"[Abrir en mi gestor de correo]({mailto_link})")
 
     st.markdown("---")
-    st.write("📞 **Teléfono / WhatsApp:** +34 665 335 104")
+    st.write("💬 **WhatsApp:** Contacto directo pulsando el botón")
 
 # Footer simple
 st.markdown("---")
